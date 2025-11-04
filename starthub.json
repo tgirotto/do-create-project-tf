@@ -1,0 +1,54 @@
+{
+  "name": "do-create-project-tf",
+  "description": "Create a new Digital Ocean project using OpenTofu",
+  "version": "0.0.1",
+  "kind": "docker",
+  "manifest_version": 1,
+  "repository": "github.com/starthubhq/do-create-project-tf",
+  "license": "MIT",
+  "inputs": [
+    {
+      "name": "api_token",
+      "description": "Digital Ocean API token",
+      "type": "string",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "name",
+      "description": "Name of the project",
+      "type": "string",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "description",
+      "description": "Description of the project",
+      "type": "string",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "purpose",
+      "description": "Purpose of the project (e.g., 'Web Application', 'API', 'Database')",
+      "type": "string",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "environment",
+      "description": "Environment (e.g., 'Development', 'Staging', 'Production')",
+      "type": "string",
+      "required": true,
+      "default": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "statefile",
+      "description": "OpenTofu state file in JSON format",
+      "type": "string",
+      "required": true
+    }
+  ]
+}
